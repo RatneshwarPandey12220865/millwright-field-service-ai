@@ -70,7 +70,7 @@ class OfflineDiagnoser:
         moved = " and ".join(
             f"{item['name'].lower()} {item['direction']}" for item in case.symptoms
         )
-        summary = f"This looks like {best.title.lower()}. {moved[0].upper()}{moved[1:]}"
+        summary = f"Most likely cause: {best.title.lower()}. {moved[0].upper()}{moved[1:]}"
         summary += (
             ", exactly as the manual describes."
             if complete
