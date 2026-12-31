@@ -139,7 +139,7 @@ def tick(order: WorkOrder, index: int, done: bool) -> None:
     ]
 
 
-def finish(db: Session, order: WorkOrder, found: str, report: str, author: str) -> None:
+def finish(order: WorkOrder, found: str, report: str, author: str) -> None:
     _expect(order, "started")
     if not order.steps[0]["done"]:
         raise NotPossible("Confirm the lock-out step before you finish the work")
