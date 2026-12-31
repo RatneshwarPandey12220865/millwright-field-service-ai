@@ -1,0 +1,26 @@
+{
+  "model": "offline-rules",
+  "stages": [
+    {
+      "stage": "Early (30%)",
+      "cases": 39,
+      "accuracy": 0.8974358974358975
+    },
+    {
+      "stage": "Half developed",
+      "cases": 39,
+      "accuracy": 1.0
+    },
+    {
+      "stage": "Fully developed",
+      "cases": 39,
+      "accuracy": 1.0
+    }
+  ],
+  "misses": [
+    "Early (30%): gx200#low-oil taken for gx200#worn-gear-teeth (Oil temperature rises)",
+    "Early (30%): gx200#worn-gear-teeth taken for gx200#misaligned-coupling (Vibration rises)",
+    "Early (30%): gx200#worn-gear-teeth taken for gx200#misaligned-coupling (Vibration rises)",
+    "Early (30%): gx200#worn-gear-teeth taken for gx200#misaligned-coupling (Vibration rises)"
+  ]
+}

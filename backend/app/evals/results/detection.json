@@ -1,0 +1,30 @@
+{
+  "faults": 52,
+  "healthy_days": 109,
+  "methods": [
+    {
+      "key": "limits",
+      "name": "Alarm limits only",
+      "found": 1.0,
+      "early": 0.0,
+      "lead_hours": null,
+      "false_alarms": 0
+    },
+    {
+      "key": "fixed",
+      "name": "Limits and drift from a fixed average",
+      "found": 1.0,
+      "early": 0.8653846153846154,
+      "lead_hours": 12.7,
+      "false_alarms": 0
+    },
+    {
+      "key": "load",
+      "name": "Limits and drift from the value expected at this load",
+      "found": 1.0,
+      "early": 1.0,
+      "lead_hours": 14.7,
+      "false_alarms": 0
+    }
+  ]
+}
