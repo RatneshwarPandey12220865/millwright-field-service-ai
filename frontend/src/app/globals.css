@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/*
+ * Follows the idea of high-performance control room displays (ISA-101): machines that run well are
+ * drawn in greys, and colour appears only where a person has to look.
+ */
+@theme {
+  --font-sans: "Barlow", system-ui, sans-serif;
+
+  --color-room: #dde1e2;
+  --color-panel: #edeff0;
+  --color-ink: #1f282d;
+  --color-soft: #525f66;
+  --color-line: #b9c1c5;
+  --color-track: #cbd1d4;
+  --color-band: #9aa7ad;
+  --color-act: #0a5480;
+
+  --color-alarm: #c4122f;
+  --color-alarm-wash: #f8dfe1;
+  --color-drift: #ffb000;
+  --color-drift-ink: #6e4a00;
+  --color-drift-wash: #fdeec6;
+}
+
+@layer base {
+  html {
+    background: var(--color-room);
+    color: var(--color-ink);
+    font-size: 16px;
+  }
+  body {
+    min-height: 100dvh;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-act);
+    outline-offset: 2px;
+  }
+}
+
+.pointer {
+  transition: transform 600ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pointer {
+    transition: none;
+  }
+}
