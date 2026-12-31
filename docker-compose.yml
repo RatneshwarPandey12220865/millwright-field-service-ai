@@ -1,0 +1,63 @@
+x-backend: &backend
+  build: ./backend
+  image: millwright-backend
+  environment: &environment
+    MILLWRIGHT_DATABASE_URL: postgresql+psycopg://millwright:millwright@postgres:5432/millwright
+    MILLWRIGHT_DIAGNOSIS: worker
+    MILLWRIGHT_JWT_SECRET: ${MILLWRIGHT_JWT_SECRET:-development-only-secret-change-me-now}
+    MILLWRIGHT_INGEST_KEY: ${MILLWRIGHT_INGEST_KEY:-development-only-ingest-key}
+    ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: millwright
+      POSTGRES_PASSWORD: millwright
+      POSTGRES_DB: millwright
+    volumes: [postgres:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U millwright"]
+      interval: 3s
+      retries: 20
+
+  prepare:
+    <<: *backend
+    command: sh -c "python -m app.prestart && python -m app.seed"
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  api:
+    <<: *backend
+    ports: ["8300:8300"]
+    depends_on:
+      prepare: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8300/api/health')"]
+      interval: 5s
+      retries: 12
+
+  # Diagnoses incidents. Add more with: docker compose up --scale worker=3
+  worker:
+    <<: *backend
+    command: python -m app.worker
+    depends_on:
+      prepare: { condition: service_completed_successfully }
+
+  # Plays the gateways on the plant floor. Leave it out when real ones send readings.
+  simulator:
+    <<: *backend
+    command: python -m app.simulator http://api:8300
+    depends_on:
+      api: { condition: service_healthy }
+
+  web:
+    build: ./frontend
+    environment:
+      API_URL: http://api:8300
+    ports: ["3200:3200"]
+    depends_on:
+      api: { condition: service_healthy }
+
+volumes:
+  postgres:
