@@ -80,12 +80,18 @@ uv run python -m app.evals.diagnosis
 ## Choosing the model
 
 With no credential, a diagnosis comes from **offline rules** that compare the readings with the signs
-listed in each manual. Set `ANTHROPIC_API_KEY` to use Claude Opus 5.6 instead, which can also use the
-free text of the manual and earlier repairs. That model needs 30-day data retention on the account.
-If a request is declined by a safety classifier, it is retried on a fallback model.
+listed in each manual. A language model can also use the free text of the manual and earlier repairs.
 
-The Claude path is covered by tests with a stubbed client. It has not been run against the live API
-in this repository, and the numbers above are not Claude's.
+To use DeepSeek, create a key at [platform.deepseek.com](https://platform.deepseek.com/api_keys),
+copy `.env.example` to `.env` and put the key in `DEEPSEEK_API_KEY`. Docker Compose and a local start
+both read that file, and it is ignored by Git. The model is `deepseek-flash`; set
+`MILLWRIGHT_DEEPSEEK_MODEL=deepseek-v4-pro` for the larger one.
+
+Claude Opus 5.6 is the alternative: leave the DeepSeek key empty and set `ANTHROPIC_API_KEY` in the
+environment. It needs 30-day data retention on the account, and a request that a safety classifier
+declines is retried on a fallback model.
+
+Costs are counted at DeepSeek's peak prices, so the real bill is the same or lower. Both paths are covered by tests that replace the server. Neither has been run against the live API in this repository. The numbers above are those of the offline rules.
 
 ## How it works
 
@@ -133,7 +139,7 @@ then starts the full stack in Docker and lets a pump fail, get diagnosed and get
 | --- | --- |
 | `backend/app/detection.py` | Learned baselines and drift detection |
 | `backend/app/monitoring.py` | Ingest, incidents, confirming repairs |
-| `backend/app/agent` | LangGraph graph, offline rules, Claude |
+| `backend/app/agent` | LangGraph graph, offline rules, DeepSeek, Claude |
 | `backend/app/manuals` | The equipment manuals, one section per fault |
 | `backend/app/dispatch.py` | Priorities, ranking technicians, work order states |
 | `backend/app/evals` | The two measurements above |
