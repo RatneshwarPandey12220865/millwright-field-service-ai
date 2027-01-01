@@ -7,7 +7,6 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import text
 
 from app import worker
-from app.agent.model import provider_name
 from app.api import auth, demo, incidents, manuals, performance, plant, work
 from app.config import get_settings
 from app.deps import Db
@@ -45,7 +44,7 @@ def health(db: Db) -> dict:
         raise HTTPException(503, "The database is not reachable") from error
     return {
         "status": "ok",
-        "model": provider_name(),
+        "model": get_settings().provider,
         "demo": get_settings().environment != "production",
         "last_reading": last_reading(db),
     }

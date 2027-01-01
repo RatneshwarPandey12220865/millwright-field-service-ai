@@ -6,6 +6,8 @@ x-backend: &backend
     MILLWRIGHT_DIAGNOSIS: worker
     MILLWRIGHT_JWT_SECRET: ${MILLWRIGHT_JWT_SECRET:-development-only-secret-change-me-now}
     MILLWRIGHT_INGEST_KEY: ${MILLWRIGHT_INGEST_KEY:-development-only-ingest-key}
+    DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+    MILLWRIGHT_DEEPSEEK_MODEL: ${MILLWRIGHT_DEEPSEEK_MODEL:-deepseek-flash}
     ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
 
 services:

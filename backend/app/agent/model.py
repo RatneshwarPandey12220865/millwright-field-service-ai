@@ -1,6 +1,5 @@
 """What goes into a diagnosis and what has to come out, for any language model."""
 
-import os
 from dataclasses import dataclass, field
 from functools import lru_cache
 from typing import Literal, Protocol
@@ -66,17 +65,14 @@ class Diagnoser(Protocol):
     ) -> tuple[Diagnosis, Usage]: ...
 
 
-def provider_name() -> str:
-    settings = get_settings()
-    if settings.llm_provider != "auto":
-        return settings.llm_provider
-    credential = os.getenv("ANTHROPIC_API_KEY") or os.getenv("ANTHROPIC_AUTH_TOKEN")
-    return "claude" if credential else "offline"
-
-
 @lru_cache
 def get_diagnoser() -> Diagnoser:
-    if provider_name() == "claude":
+    provider = get_settings().provider
+    if provider == "deepseek":
+        from app.agent.deepseek import DeepSeekDiagnoser
+
+        return DeepSeekDiagnoser()
+    if provider == "claude":
         from app.agent.claude import ClaudeDiagnoser
 
         return ClaudeDiagnoser()
